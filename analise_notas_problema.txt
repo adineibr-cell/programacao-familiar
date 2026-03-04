@@ -1,0 +1,17 @@
+PROBLEMA: Notas adicionadas não aparecem no modal simples quando clica no card
+
+ANÁLISE:
+1. Em handleActivityClick (linha 161-175), está tentando usar slot.dateNotes ou slot.generalNotes
+2. Em getScheduleForDay (linha 116-155):
+   - Para atividades padrão (defaultSlots): generalNotes é undefined, dateNotes é preenchido apenas com nota de HOJE
+   - Para atividades customizadas: generalNotes é activity.notes, dateNotes é preenchido apenas com nota de HOJE
+3. O problema: activity.notes (notas gerais) não está sendo passado corretamente
+
+SOLUÇÃO:
+Preciso verificar se o activity.notes está sendo salvo corretamente no hook useActivities
+E garantir que ele seja passado para o modal simples
+
+PRÓXIMOS PASSOS:
+1. Verificar useActivities para ver se notes está sendo salvo
+2. Verificar ActivityNotesModal para ver como está exibindo as notas
+3. Garantir que activity.notes seja passado corretamente para selectedActivity.notes

@@ -1,0 +1,28 @@
+ANÁLISE DO PROBLEMA DE SALVAMENTO
+
+FLUXO ATUAL:
+1. Usuário clica em uma atividade → abre ActivityNotesModal
+2. Clica em "Editar" → chama handleEditFromNotes() → abre UniversalActivityModal
+3. Edita o título e clica em "Salvar"
+4. UniversalActivityModal.handleSave() chama onSave()
+5. onSave é handleEditSave do Home.tsx
+6. handleEditSave chama updateActivity()
+
+PROBLEMA IDENTIFICADO:
+- O console.log NÃO está aparecendo
+- Isso significa que handleSave() NÃO está sendo chamado
+- Ou onSave() NÃO está sendo passado corretamente
+
+VERIFICAÇÃO:
+- onSave={handleEditSave} está sendo passado corretamente no Home.tsx linha 442
+- handleSave está sendo chamado no UniversalActivityModal linha 67
+- Mas o console.log não aparece
+
+POSSÍVEL CAUSA:
+- O form não está sendo submetido (onSubmit não está funcionando)
+- Ou o botão "Salvar" não está disparando o form submit
+
+SOLUÇÃO:
+- Verificar se o botão "Salvar" está dentro do form
+- Verificar se o form tem onSubmit={handleSave}
+- Adicionar console.log no handleSave para confirmar que está sendo chamado

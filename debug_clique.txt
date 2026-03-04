@@ -1,0 +1,29 @@
+ANÁLISE DO PROBLEMA DE CLIQUE EM ATIVIDADES
+=============================================
+
+PROBLEMA:
+Ao clicar em uma atividade customizada, o modal de edição não abre.
+
+CÓDIGO ATUAL:
+1. onClick chama handleActivityClick(activity)
+2. handleActivityClick faz:
+   - setSelectedActivityForEdit(activity)
+   - setEditModalOpen(true)
+3. Modal é renderizado como:
+   <ActivityEditModal
+     open={editModalOpen}
+     onOpenChange={setEditModalOpen}
+     activity={selectedActivityForEdit}
+     onSave={handleEditSave}
+     onDelete={handleDeleteActivity}
+   />
+
+POSSÍVEL CAUSA:
+O problema pode ser que:
+1. A atividade não está sendo encontrada no array de activities (activities.find retorna undefined)
+2. O modal está recebendo activity={null} e retornando null no componente
+3. O estado editModalOpen não está sendo atualizado corretamente
+
+SOLUÇÃO:
+Adicionar console.log para debugar se a atividade está sendo encontrada e se o estado está sendo atualizado.
+Simplificar a lógica removendo a busca no array - passar a atividade diretamente.

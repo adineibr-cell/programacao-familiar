@@ -1,0 +1,17 @@
+ANÁLISE DO PROBLEMA DE SALVAMENTO
+
+O fluxo de salvamento é:
+1. UniversalActivityModal.handleSave() chama onSave() com os dados atualizados
+2. onSave é a função handleEditSave do Home.tsx
+3. handleEditSave chama updateActivity() do hook useActivities
+4. updateActivity atualiza o estado (activities) que dispara useEffect para salvar no localStorage
+
+POSSÍVEL PROBLEMA:
+- A função handleSave do modal está sendo chamada, mas pode não estar passando corretamente os dados
+- Ou o handleEditSave não está sendo chamado corretamente
+
+PRÓXIMOS PASSOS:
+1. Adicionar console.log para debugar o fluxo
+2. Verificar se handleSave está sendo chamado
+3. Verificar se onSave está sendo chamado
+4. Verificar se updateActivity está recebendo os dados corretos

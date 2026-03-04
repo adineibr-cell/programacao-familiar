@@ -1,0 +1,102 @@
+ÁRVORE DO PROJETO - Planilha de Horários da Família
+====================================================
+
+.
+├── client/
+│   ├── index.html                 ✅ Arquivo HTML principal
+│   ├── public/
+│   │   └── __manus__/            (Pasta Manus - não modificar)
+│   └── src/
+│       ├── main.tsx              ✅ Entry point React
+│       ├── App.tsx               ✅ Componente raiz
+│       ├── index.css             ✅ Estilos globais (Tailwind)
+│       ├── pages/
+│       │   ├── Home.tsx          ✅ Página principal com grade semanal
+│       │   └── NotFound.tsx
+│       ├── components/
+│       │   ├── ActivityFormModal.tsx
+│       │   ├── ActivityNotesModal.tsx
+│       │   ├── UniversalActivityModal.tsx
+│       │   ├── TimeRangePickerScroll.tsx
+│       │   ├── ErrorBoundary.tsx
+│       │   ├── Map.tsx
+│       │   └── ui/               (Componentes shadcn/ui)
+│       ├── hooks/
+│       │   ├── useActivities.ts              ✅ Gerencia atividades customizadas
+│       │   ├── useDateNotes.ts               ✅ Gerencia notas por data
+│       │   ├── useDefaultActivityOverrides.ts ✅ Edita atividades padrão
+│       │   └── outros...
+│       ├── contexts/
+│       │   └── ThemeContext.tsx
+│       ├── lib/
+│       │   └── utils.ts
+│       └── const.ts
+├── server/
+│   └── index.ts                  ✅ Servidor Express (backend opcional)
+├── shared/
+│   └── const.ts
+├── package.json                  ✅ Dependências do projeto
+├── vite.config.ts                ✅ Configuração Vite
+├── tsconfig.json                 ✅ Configuração TypeScript
+├── components.json               (Configuração shadcn/ui)
+├── pnpm-lock.yaml               (Lock file)
+└── dist/                         (Build output)
+
+RESUMO DE ARQUIVOS IMPORTANTES
+==============================
+
+✅ EXISTEM:
+1. package.json - Dependências e scripts
+2. vite.config.ts - Configuração Vite
+3. tsconfig.json - Configuração TypeScript
+4. client/index.html - HTML principal
+5. client/src/main.tsx - Entry point React
+6. client/src/App.tsx - Componente raiz
+7. server/index.ts - Servidor Express
+
+❌ NÃO EXISTEM:
+1. tailwind.config.ts (Tailwind 4 usa @tailwindcss/vite)
+2. postcss.config.js (Não necessário com Tailwind 4)
+3. public/manifest.json (Necessário para PWA)
+4. src/sw.ts (Necessário para PWA)
+5. public/icon.png, favicon.ico (Ícones)
+
+TIPO DE PROJETO
+===============
+✅ Sistema web (SPA - Single Page Application)
+✅ Roda no navegador
+✅ Persistência local (localStorage)
+❌ Não é PWA (não instalável)
+❌ Não é app nativo (Android/iOS)
+
+FUNCIONALIDADES IMPLEMENTADAS
+=============================
+✅ Grade semanal com 5 dias
+✅ Atividades padrão (pré-configuradas)
+✅ Atividades customizadas (criar/editar/remover)
+✅ Sistema de notas (gerais e por data)
+✅ Edição de atividades padrão (overrides)
+✅ Filtros por pessoa (checkboxes)
+✅ Time picker para horários
+✅ Persistência em localStorage
+✅ Interface responsiva (Tailwind CSS)
+✅ Componentes UI (Radix UI)
+
+DEPENDÊNCIAS PRINCIPAIS
+=======================
+- React 19.2.1
+- Tailwind CSS 4.1.14
+- Radix UI (componentes)
+- Express 4.21.2 (backend)
+- Lucide Icons
+- Wouter (roteamento)
+- Vite 7.1.7 (build tool)
+- TypeScript 5.6.3
+
+COMANDOS ÚTEIS
+==============
+pnpm dev      - Inicia servidor de desenvolvimento
+pnpm build    - Compila frontend + backend
+pnpm start    - Inicia servidor em produção
+pnpm check    - Verifica tipos TypeScript
+pnpm format   - Formata código

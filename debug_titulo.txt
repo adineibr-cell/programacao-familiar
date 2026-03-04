@@ -1,0 +1,21 @@
+PROBLEMA DE SALVAMENTO DO TÍTULO
+
+FLUXO ATUAL:
+1. UniversalActivityModal.handleSave() é chamado
+2. Chama onSave() passando os dados do formData
+3. onSave é handleEditSave do Home.tsx
+4. handleEditSave chama updateActivity()
+
+POSSÍVEL PROBLEMA:
+- O formData.activity está sendo atualizado corretamente
+- O handleSave está sendo chamado
+- Mas o updateActivity pode não estar salvando corretamente
+
+VERIFICAÇÃO:
+- O console.log foi adicionado em handleEditSave
+- Preciso verificar se o console.log está aparecendo
+- Se aparecer, o problema está em updateActivity do hook useActivities
+
+SOLUÇÃO:
+- Verificar se o hook useActivities está salvando corretamente no localStorage
+- Adicionar mais console.log no hook useActivities para debugar

@@ -1,0 +1,18 @@
+PROBLEMA: Notas não aparecem no modal simples
+
+ANÁLISE:
+1. No Home.tsx linha 115, usa toISOString() que tem problema de timezone
+2. A função getScheduleForDay está usando toISOString() para comparar datas
+3. Quando a nota é salva em formato local (YYYY-MM-DD), mas a busca usa UTC, não encontra a nota
+
+SOLUÇÃO:
+1. Criar função getLocalDateString no Home.tsx (igual ao UniversalActivityModal)
+2. Usar essa função em vez de toISOString() na linha 115 e 129
+3. Isso vai garantir que as datas sejam comparadas corretamente
+
+CÓDIGO A CORRIGIR:
+- Linha 115: const todayDateStr = today.toISOString().split('T')[0];
+- Linha 129: const todayDateStr = today.toISOString().split('T')[0];
+
+SUBSTITUIR POR:
+- Usar getLocalDateString(today) em ambos os lugares

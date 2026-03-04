@@ -1,0 +1,18 @@
+PROBLEMAS IDENTIFICADOS:
+
+1. NOTAS NÃO APARECEM NO MODAL SIMPLES
+   - No Home.tsx, a função handleActivityClick está pegando displayNotes = slot.dateNotes || slot.generalNotes
+   - Mas slot.generalNotes é undefined para atividades padrão
+   - Precisa verificar se a nota está sendo passada corretamente
+
+2. DATA ERRADA NAS NOTAS POR DATA
+   - Problema de timezone: quando seleciona dia 09 (segunda), salva como dia 08 (domingo)
+   - Causa: toISOString() usa UTC, mas a data local é -3 (GMT-3)
+   - Solução: usar formato local em vez de ISO string
+   - No UniversalActivityModal linha 150: const dateStr = date.toISOString().split('T')[0]
+   - Isso converte para UTC e perde 3 horas, causando a mudança de dia
+
+SOLUÇÃO:
+1. Criar função para converter data local para YYYY-MM-DD sem timezone
+2. Usar essa função em vez de toISOString()
+3. Garantir que generalNotes está sendo passado corretamente para atividades padrão
